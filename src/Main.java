@@ -25,29 +25,48 @@ public final class Main {
     private final OrderOperation orders = OrderOperation.getInstance();
 
     /** Application entry point used by the lecturer. */
-    public static void main(String[] args) { new Main().run(); }
+    public static void main(String[] args) {
+        new Main().run();
+    }
 
     private void run() {
         try {
             admins.registerAdmin();
         } catch (IllegalStateException ex) {
             io.printErrorMessage("Admin setup", ex.getMessage());
-            io.printMessage("Existing accounts remain available. Set ECOM_ADMIN_PASSWORD only for initial admin creation.");
+            io.printMessage(
+                    "Existing accounts remain available. Set ECOM_ADMIN_PASSWORD only for initial admin creation.");
         }
-        try { products.extractProductsFromFiles(); }
-        catch (RuntimeException ex) { io.printErrorMessage("Product import", ex.getMessage()); }
+        try {
+            products.extractProductsFromFiles();
+        } catch (RuntimeException ex) {
+            io.printErrorMessage("Product import", ex.getMessage());
+        }
         while (true) {
             io.mainMenu();
             String choice = io.getUserInput("Choose an option: ");
             try {
+
                 switch (choice) {
-                    case "1": login(); break;
-                    case "2": registerCustomer(); break;
-                    case "3": browseProducts("guest"); break;
-                    case "0": io.printMessage("Goodbye!"); return;
-                    default: io.printErrorMessage("Invalid option.");
+                    case "1":
+                        login();
+                        break;
+
+                    case "2":
+                        registerCustomer();
+                        break;
+
+                    case "3":
+                        io.printMessage("Goodbye!");
+                        return;
+
+                    default:
+                        io.printErrorMessage("Invalid option.");
                 }
-            } catch (RuntimeException ex) { io.printErrorMessage("Operation", ex.getMessage()); }
+
+            } catch (RuntimeException ex) {
+                io.printErrorMessage("Operation", ex.getMessage());
+            }
         }
     }
 
@@ -55,11 +74,17 @@ public final class Main {
         String name = io.getUserInput("Username: ");
         String password = io.getUserInput("Password: ");
         User current = users.login(name, password);
-        if (current == null) { io.printErrorMessage("Incorrect username or password."); return; }
+        if (current == null) {
+            io.printErrorMessage("Incorrect username or password.");
+            return;
+        }
         io.printMessage("Welcome, " + current.getUserName() + "!");
-        if (current instanceof Admin) adminSession();
-        else if (current instanceof Customer) customerSession((Customer) current);
-        else io.printErrorMessage("Unsupported user role.");
+        if (current instanceof Admin)
+            adminSession();
+        else if (current instanceof Customer)
+            customerSession((Customer) current);
+        else
+            io.printErrorMessage("Unsupported user role.");
     }
 
     private void registerCustomer() {
@@ -67,30 +92,58 @@ public final class Main {
         String password = io.getUserInput("Password (at least 5 chars, letters and digits): ");
         String email = io.getUserInput("Email: ");
         String mobile = io.getUserInput("Mobile (10 digits, starts 03 or 04): ");
-        if (customers.registerCustomer(name, password, email, mobile)) io.printMessage("Customer registered. You can log in now.");
-        else io.printErrorMessage("Registration failed. Check validation and duplicate username.");
+        if (customers.registerCustomer(name, password, email, mobile))
+            io.printMessage("Customer registered. You can log in now.");
+        else
+            io.printErrorMessage("Registration failed. Check validation and duplicate username.");
     }
 
     private void adminSession() {
         while (true) {
             io.adminMenu();
-            String choice = io.getUserInput("Choose an option: ");
+
+            String choice = io.getUserInput("Enter your choice: ");
+
             try {
                 switch (choice) {
-                    case "1": showCustomers(); break;
-                    case "2": browseProducts("admin"); break;
-                    case "3": searchProducts(); break;
-                    case "4": deleteProduct(); break;
-                    case "5": productCharts(); break;
-                    case "6": orderCharts(); break;
-                    case "7": registerCustomer(); break;
-                    case "8": showAdminOrders(); break;
-                    case "9": generateTestData(); break;
-                    case "10": deleteAllData(); break;
-                    case "0": io.printMessage("Logged out."); return;
-                    default: io.printErrorMessage("Invalid option.");
+                    case "1":
+                        browseProducts("admin");
+                        break;
+
+                    case "2":
+                        registerCustomer();
+                        break;
+
+                    case "3":
+                        showCustomers();
+                        break;
+
+                    case "4":
+                        showAdminOrders();
+                        break;
+
+                    case "5":
+                        generateTestData();
+                        break;
+
+                    case "6":
+                        generateAllStatisticalFigures();
+                        break;
+
+                    case "7":
+                        deleteAllData();
+                        break;
+
+                    case "8":
+                        io.printMessage("Logged out.");
+                        return;
+
+                    default:
+                        io.printErrorMessage("Invalid option.");
                 }
-            } catch (RuntimeException ex) { io.printErrorMessage("Admin operation", ex.getMessage()); }
+            } catch (RuntimeException ex) {
+                io.printErrorMessage("Admin operation", ex.getMessage());
+            }
         }
     }
 
@@ -100,24 +153,45 @@ public final class Main {
             String choice = io.getUserInput("Choose an option: ");
             try {
                 switch (choice) {
-                    case "1": browseProducts("customer"); break;
-                    case "2": searchProducts(); break;
-                    case "3": createOrder(current); break;
-                    case "4": showOrders(current); break;
-                    case "5": deleteOwnOrder(current); break;
-                    case "6": updateProfile(current); break;
-                    case "7": showProfile(current); break;
-                    case "8": customerCharts(current); break;
-                    case "0": io.printMessage("Logged out."); return;
-                    default: io.printErrorMessage("Invalid option.");
+                    case "1":
+                        browseProducts("customer");
+                        break;
+                    case "2":
+                        searchProducts();
+                        break;
+                    case "3":
+                        createOrder(current);
+                        break;
+                    case "4":
+                        showOrders(current);
+                        break;
+                    case "5":
+                        deleteOwnOrder(current);
+                        break;
+                    case "6":
+                        updateProfile(current);
+                        break;
+                    case "7":
+                        showProfile(current);
+                        break;
+                    case "8":
+                        customerCharts(current);
+                        break;
+                    case "0":
+                        io.printMessage("Logged out.");
+                        return;
+                    default:
+                        io.printErrorMessage("Invalid option.");
                 }
-            } catch (RuntimeException ex) { io.printErrorMessage("Customer operation", ex.getMessage()); }
+            } catch (RuntimeException ex) {
+                io.printErrorMessage("Customer operation", ex.getMessage());
+            }
         }
     }
 
     private String safeCustomer(Customer c) {
         return "ID: " + c.getUserId() + " | Username: " + c.getUserName()
-            + " | Email: " + c.getUserEmail() + " | Mobile: " + c.getUserMobile();
+                + " | Email: " + c.getUserEmail() + " | Mobile: " + c.getUserMobile();
     }
 
     private void showProfile(Customer current) {
@@ -129,7 +203,8 @@ public final class Main {
         int page = readPage();
         CustomerListResult result = customers.getCustomerList(page);
         List<String> safe = new ArrayList<>();
-        for (Customer c : result.getCustomers()) safe.add(safeCustomer(c));
+        for (Customer c : result.getCustomers())
+            safe.add(safeCustomer(c));
         io.showList("admin", "CUSTOMERS", safe, result.getCurrentPage(), result.getTotalPages());
     }
 
@@ -141,9 +216,14 @@ public final class Main {
 
     private int readPage() {
         String input = io.getUserInput("Page number (Enter for 1): ");
-        if (input.isEmpty()) return 1;
-        try { int value = Integer.parseInt(input); if (value > 0) return value; }
-        catch (NumberFormatException ignored) { }
+        if (input.isEmpty())
+            return 1;
+        try {
+            int value = Integer.parseInt(input);
+            if (value > 0)
+                return value;
+        } catch (NumberFormatException ignored) {
+        }
         io.printErrorMessage("Invalid page number. Using page 1.");
         return 1;
     }
@@ -156,21 +236,33 @@ public final class Main {
     private void deleteProduct() {
         String id = io.getUserInput("Product ID to delete: ");
         Product product = products.getProductById(id);
-        if (product == null) { io.printErrorMessage("Product not found."); return; }
+        if (product == null) {
+            io.printErrorMessage("Product not found.");
+            return;
+        }
         io.printObject(product);
-        if (!confirm("Delete this product?")) return;
-        if (products.deleteProduct(id)) io.printMessage("Product deleted. Existing orders referencing it should be reviewed.");
-        else io.printErrorMessage("Could not delete product.");
+        if (!confirm("Delete this product?"))
+            return;
+        if (products.deleteProduct(id))
+            io.printMessage("Product deleted. Existing orders referencing it should be reviewed.");
+        else
+            io.printErrorMessage("Could not delete product.");
     }
 
     private void createOrder(Customer current) {
         String id = io.getUserInput("Product ID to order: ");
         Product product = products.getProductById(id);
-        if (product == null) { io.printErrorMessage("Product not found."); return; }
+        if (product == null) {
+            io.printErrorMessage("Product not found.");
+            return;
+        }
         io.printObject(product);
-        if (!confirm("Place order for this product?")) return;
-        if (orders.createAnOrder(current.getUserId(), id, null)) io.printMessage("Order created successfully.");
-        else io.printErrorMessage("Unable to create order. Check customer and product files.");
+        if (!confirm("Place order for this product?"))
+            return;
+        if (orders.createAnOrder(current.getUserId(), id, null))
+            io.printMessage("Order created successfully.");
+        else
+            io.printErrorMessage("Unable to create order. Check customer and product files.");
     }
 
     private void showOrders(Customer current) {
@@ -185,22 +277,26 @@ public final class Main {
         if (!id.isEmpty()) {
             int page = readPage();
             OrderListResult result = orders.getOrderList(id, page);
-            io.showList("admin", "ORDERS - " + id, result.getOrderList(), result.getCurrentPage(), result.getTotalPages());
+            io.showList("admin", "ORDERS - " + id, result.getOrderList(), result.getCurrentPage(),
+                    result.getTotalPages());
             return;
         }
         List<Order> all = new ArrayList<>();
-        for (int p = 1; ; p++) {
+        for (int p = 1;; p++) {
             CustomerListResult customersPage = customers.getCustomerList(p);
-            if (p > customersPage.getTotalPages()) break;
+            if (p > customersPage.getTotalPages())
+                break;
             for (Customer c : customersPage.getCustomers()) {
-                for (int op = 1; ; op++) {
+                for (int op = 1;; op++) {
                     OrderListResult page = orders.getOrderList(c.getUserId(), op);
-                    if (op > page.getTotalPages()) break;
+                    if (op > page.getTotalPages())
+                        break;
                     all.addAll(page.getOrderList());
                 }
             }
         }
-        // Orders belonging to deleted/missing customers are not accessible via the current OrderOperation API.
+        // Orders belonging to deleted/missing customers are not accessible via the
+        // current OrderOperation API.
         io.showList("ALL CURRENT CUSTOMER ORDERS", all);
         io.printMessage("Orders linked to missing customer records are not included.");
     }
@@ -208,24 +304,36 @@ public final class Main {
     private void deleteOwnOrder(Customer current) {
         String id = io.getUserInput("Order ID to delete: ");
         boolean owned = false;
-        for (int p = 1; ; p++) {
+        for (int p = 1;; p++) {
             OrderListResult page = orders.getOrderList(current.getUserId(), p);
-            if (p > page.getTotalPages()) break;
-            for (Order order : page.getOrderList()) if (id.equals(order.getOrderId())) owned = true;
-            if (owned) break;
+            if (p > page.getTotalPages())
+                break;
+            for (Order order : page.getOrderList())
+                if (id.equals(order.getOrderId()))
+                    owned = true;
+            if (owned)
+                break;
         }
-        if (!owned) { io.printErrorMessage("Order not found in your account."); return; }
-        if (!confirm("Delete your order?")) return;
-        if (orders.deleteOrder(id)) io.printMessage("Order deleted.");
-        else io.printErrorMessage("Order deletion failed.");
+        if (!owned) {
+            io.printErrorMessage("Order not found in your account.");
+            return;
+        }
+        if (!confirm("Delete your order?"))
+            return;
+        if (orders.deleteOrder(id))
+            io.printMessage("Order deleted.");
+        else
+            io.printErrorMessage("Order deletion failed.");
     }
 
     private void updateProfile(Customer current) {
         io.printMessage("Editable fields: user_name, user_password, user_email, user_mobile");
         String field = io.getUserInput("Field: ");
         String value = io.getUserInput("New value: ");
-        if (customers.updateProfile(field, value, current)) io.printMessage("Profile updated.");
-        else io.printErrorMessage("Update failed. Check field, format and uniqueness.");
+        if (customers.updateProfile(field, value, current))
+            io.printMessage("Profile updated.");
+        else
+            io.printErrorMessage("Update failed. Check field, format and uniqueness.");
     }
 
     private void productCharts() {
@@ -238,10 +346,24 @@ public final class Main {
 
     private void orderCharts() {
         String id = io.getUserInput("Customer ID for single-customer chart (Enter to skip): ");
-        if (!id.isEmpty()) orders.generateSingleCustomerConsumptionFigure(id);
+        if (!id.isEmpty())
+            orders.generateSingleCustomerConsumptionFigure(id);
         orders.generateAllCustomersConsumptionFigure();
         orders.generateAllTop10BestSellersFigure();
         io.printMessage("Order charts requested. Check data/figure for PNG files.");
+    }
+
+    private void generateAllStatisticalFigures() {
+        products.generateCategoryFigure();
+        products.generateDiscountFigure();
+        products.generateLikesCountFigure();
+        products.generateDiscountLikesCountFigure();
+
+        orders.generateAllCustomersConsumptionFigure();
+        orders.generateAllTop10BestSellersFigure();
+
+        io.printMessage("All statistical figures generated.");
+        io.printMessage("Check the data/figure folder.");
     }
 
     private void customerCharts(Customer current) {
@@ -252,7 +374,8 @@ public final class Main {
     private void generateTestData() {
         io.printMessage("This generates 10 new customers and 50-200 orders per customer.");
         io.printMessage("Run only on a backup/copy of the data folder.");
-        if (!confirm("Generate large test data?")) return;
+        if (!confirm("Generate large test data?"))
+            return;
         orders.generateTestOrderData();
         io.printMessage("Test data generation completed. Review data/users.txt and data/orders.txt.");
     }
@@ -260,9 +383,13 @@ public final class Main {
     private void deleteAllData() {
         io.printMessage("DANGER: Clears ALL customers, products and orders; preserves admin records.");
         io.printMessage("Back up data/users.txt, products.txt and orders.txt first.");
-        if (!confirm("Delete ALL DATA?")) return;
+        if (!confirm("Delete ALL DATA?"))
+            return;
         String phrase = io.getUserInput("Type DELETE ALL DATA to proceed: ");
-        if (!"DELETE ALL DATA".equals(phrase)) { io.printMessage("Deletion cancelled."); return; }
+        if (!"DELETE ALL DATA".equals(phrase)) {
+            io.printMessage("Deletion cancelled.");
+            return;
+        }
         orders.deleteAllOrders();
         products.deleteAllProducts();
         customers.deleteAllCustomers();
