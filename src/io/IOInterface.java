@@ -8,10 +8,13 @@ public final class IOInterface {
     private static final IOInterface INSTANCE = new IOInterface();
     private final Scanner scanner = new Scanner(System.in);
 
-    private IOInterface() { }
+    private IOInterface() {
+    }
 
     /** Returns the application's single console interface instance. */
-    public static IOInterface getInstance() { return INSTANCE; }
+    public static IOInterface getInstance() {
+        return INSTANCE;
+    }
 
     /** Reads one prompt response as a trimmed string. */
     public String getUserInput(String message) {
@@ -24,37 +27,37 @@ public final class IOInterface {
      * missing values with empty strings as required by the assignment.
      */
     public String[] getUserInput(String message, int numOfArgs) {
-        if (numOfArgs < 0) throw new IllegalArgumentException("numOfArgs must not be negative");
+        if (numOfArgs < 0)
+            throw new IllegalArgumentException("numOfArgs must not be negative");
         String[] result = new String[numOfArgs];
         String input = getUserInput(message);
         String[] parts = input.isEmpty() ? new String[0] : input.split("\\s+");
-        for (int i = 0; i < numOfArgs; i++) result[i] = i < parts.length ? parts[i] : "";
+        for (int i = 0; i < numOfArgs; i++)
+            result[i] = i < parts.length ? parts[i] : "";
         return result;
     }
 
     /** Displays the application entry menu. */
+
     public void mainMenu() {
         System.out.println("\n===== E-COMMERCE SYSTEM =====");
         System.out.println("1. Login");
-        System.out.println("2. Register Customer");
-        System.out.println("3. Browse Products");
-        System.out.println("0. Exit");
+        System.out.println("2. Register");
+        System.out.println("3. Quit");
     }
 
     /** Displays every required administrator task plus existing conveniences. */
+
     public void adminMenu() {
         System.out.println("\n===== ADMIN MENU =====");
-        System.out.println("1. View Customers");
-        System.out.println("2. View Products");
-        System.out.println("3. Search Products");
-        System.out.println("4. Delete Product");
-        System.out.println("5. Generate Product Charts");
-        System.out.println("6. Generate Order Charts");
-        System.out.println("7. Add Customer");
-        System.out.println("8. Show Orders");
-        System.out.println("9. Generate Test Order Data");
-        System.out.println("10. Delete All Data");
-        System.out.println("0. Logout");
+        System.out.println("1. Show products");
+        System.out.println("2. Add customers");
+        System.out.println("3. Show customers");
+        System.out.println("4. Show orders");
+        System.out.println("5. Generate test data");
+        System.out.println("6. Generate all statistical figures");
+        System.out.println("7. Delete all data");
+        System.out.println("8. Logout");
     }
 
     /** Displays customer tasks, retaining previously tested option numbers. */
@@ -79,14 +82,16 @@ public final class IOInterface {
             System.out.println(item);
             empty = false;
         }
-        if (empty) System.out.println("No records found.");
+        if (empty)
+            System.out.println("No records found.");
     }
 
     /** Prints a numbered, paginated list as requested by the original PDF. */
     public void showList(String userRole, String listType, List<?> objectList,
-                         int pageNumber, int totalPages) {
+            int pageNumber, int totalPages) {
         System.out.println("\n===== " + listType + " (" + userRole + ") =====");
-        if (objectList == null || objectList.isEmpty()) System.out.println("No records found.");
+        if (objectList == null || objectList.isEmpty())
+            System.out.println("No records found.");
         else {
             int pageSize = 10;
             int start = Math.max(0, (pageNumber - 1) * pageSize);
@@ -103,11 +108,17 @@ public final class IOInterface {
     }
 
     /** Backward-compatible single-message error display. */
-    public void printErrorMessage(String message) { System.out.println("[ERROR] " + message); }
+    public void printErrorMessage(String message) {
+        System.out.println("[ERROR] " + message);
+    }
 
     /** Prints an information message. */
-    public void printMessage(String message) { System.out.println("[INFO] " + message); }
+    public void printMessage(String message) {
+        System.out.println("[INFO] " + message);
+    }
 
     /** Prints the supplied object's string representation. */
-    public void printObject(Object object) { System.out.println(object); }
+    public void printObject(Object object) {
+        System.out.println(object);
+    }
 }
