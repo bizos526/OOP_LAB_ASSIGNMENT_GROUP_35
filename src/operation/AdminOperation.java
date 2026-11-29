@@ -75,12 +75,16 @@ public class AdminOperation {
             }
 
             // Read password from environment
-            String password =
-                    System.getenv("ECOM_ADMIN_PASSWORD");
+            // Read password from environment, fall back to default
+            String password = System.getenv("ECOM_ADMIN_PASSWORD");
+
+            if (password == null || password.isBlank()) {
+                password = "admin123";
+            }
 
             if (!userOperation.validatePassword(password)) {
                 throw new IllegalStateException(
-                    "ECOM_ADMIN_PASSWORD is missing or invalid.");
+                        "Admin password is invalid.");
             }
 
             String time = LocalDateTime.now().format(
