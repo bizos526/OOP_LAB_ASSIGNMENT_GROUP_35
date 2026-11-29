@@ -574,7 +574,35 @@ public class OrderOperation {
         canvas.drawTextCentered(title, width / 2, 24, 2, 0xFF1F2937);
 
         if (entries == null || entries.isEmpty()) {
-            canvas.drawTextCentered("NO ORDER DATA AVAILABLE", width / 2, height / 2, 2, 0xFF6B7280);
+            canvas.drawTextCentered(
+                    "NO ORDER DATA AVAILABLE",
+                    width / 2,
+                    height / 2,
+                    2,
+                    0xFF6B7280);
+            saveCanvasToPng(canvas, outputPath);
+            return;
+        }
+
+        // Check if all values are zero
+        boolean hasData = false;
+
+        for (ChartEntry entry : entries) {
+            if (entry.value > 0) {
+                hasData = true;
+                break;
+            }
+        }
+
+        // Display a message when no consumption data exists
+        if (!hasData) {
+            canvas.drawTextCentered(
+                    "NO CONSUMPTION DATA",
+                    width / 2,
+                    height / 2,
+                    2,
+                    0xFF6B7280);
+
             saveCanvasToPng(canvas, outputPath);
             return;
         }
